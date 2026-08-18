@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ER Chief Complaint System</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <section class="input-pane">
+        <div class="pane-heading">
+          <h1>ER Chief Complaint System</h1>
+          <span id="status" class="status">Checking</span>
+        </div>
+
+        <section class="recorder" aria-labelledby="recorder-title">
+          <div class="section-heading">
+            <h2 id="recorder-title">Live Recording</h2>
+            <span id="recording-time" class="recording-time">00:00</span>
+          </div>
+          <div class="recording-state">
+            <span id="recording-dot" class="recording-dot"></span>
+            <span id="recording-status">Microphone ready</span>
+          </div>
+          <audio id="recording-playback" controls hidden></audio>
+          <div class="recording-actions">
+            <button id="record-start" type="button">Start Recording</button>
+            <button id="record-stop" type="button" class="secondary" disabled>Stop and Process</button>
+          </div>
+        </section>
+
+        <label class="file-picker" for="audio">
+          Audio File
+          <input id="audio" type="file" accept=".wav,.mp3,.m4a,.flac,.webm,.ogg,audio/*" />
+        </label>
+
+        <div class="controls">
+          <label>
+            temperature
+            <input id="temperature" type="number" min="0" max="2" step="0.1" value="0" />
+          </label>
+          <label>
+            top_p
+            <input id="top_p" type="number" min="0.1" max="1" step="0.05" value="0.9" />
+          </label>
+          <label>
+            repeat_penalty
+            <input id="repeat_penalty" type="number" min="0.5" max="2" step="0.05" value="1.1" />
+          </label>
+          <label>
+            max_tokens
+            <input id="max_tokens" type="number" min="1" max="512" step="1" value="120" />
+          </label>
+        </div>
+
+        <label class="translation-toggle">
+          <input id="generate-translation" type="checkbox" />
+          <span class="translation-switch" aria-hidden="true"></span>
+          <span class="translation-toggle-title">Generate English Translation</span>
+        </label>
+
+        <div class="actions">
+          <button id="audio-submit" type="button">Generate Chief Complaint from Audio</button>
+        </div>
+
+        <section class="progress-panel" aria-live="polite">
+          <div class="progress-copy">
+            <span id="progress-label">Ready</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="result-pane">
+        <h2>Chinese Chief Complaint</h2>
+        <output id="result">No result yet</output>
+        <h2 class="translation-title">English Translation</h2>
+        <output id="translation">No translation yet</output>
+        <h2 class="transcript-title">Transcript</h2>
+        <pre id="transcript"></pre>
+        <details>
+          <summary>Raw Output</summary>
+          <pre id="raw"></pre>
+        </details>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

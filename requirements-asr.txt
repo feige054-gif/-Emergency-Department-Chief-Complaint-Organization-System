@@ -1,0 +1,4 @@
+# Optional dependencies for speaker diarization.
+# Whisper ASR uses whisper.cpp + ggml-run9-medium-f16.bin.
+torch
+pyannote.audio

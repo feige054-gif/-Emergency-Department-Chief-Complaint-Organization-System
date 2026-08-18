@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
+data/
+portable/
+er-cc-system-portable.tar
+er-cc-system-portable.tar.sha256
+
+llama.cpp-cuda-build/
+llama.cpp-cpu-build/
+whisper.cpp/
+whisper.cpp-src/
+
+=0.0.12

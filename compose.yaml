@@ -1,0 +1,65 @@
+name: er-cc-system
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: er-cc-system:local
+    restart: unless-stopped
+    depends_on:
+      - llama
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      LLAMA_SERVER_URL: http://llama:8080
+      WHISPER_CPP_BIN: /usr/local/bin/whisper-cli
+      WHISPER_MODEL_PATH: /models/whisper.bin
+      PYANNOTE_MODEL: "${PYANNOTE_MODEL:-pyannote/speaker-diarization-community-1}"
+      HF_TOKEN: "${HF_TOKEN:-}"
+      HF_HOME: /root/.cache/huggingface
+      TEMPERATURE: "${TEMPERATURE:-0}"
+      TOP_P: "${TOP_P:-0.9}"
+      REPEAT_PENALTY: "${REPEAT_PENALTY:-1.1}"
+      MAX_TOKENS: "${MAX_TOKENS:-120}"
+    volumes:
+      - "${WHISPER_MODEL_PATH:?Set WHISPER_MODEL_PATH in .env}:/models/whisper.bin:ro"
+      - er-data:/app/data
+      - huggingface-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    restart: unless-stopped
+    command:
+      - --model
+      - /models/model.gguf
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --ctx-size
+      - "${CTX_SIZE:-2048}"
+      - --n-gpu-layers
+      - "${GPU_LAYERS:-999}"
+    volumes:
+      - "${MODEL_PATH:?Set MODEL_PATH in .env}:/models/model.gguf:ro"
+    expose:
+      - "8080"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  er-data:
+  huggingface-cache:
